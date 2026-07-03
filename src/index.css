@@ -1,0 +1,90 @@
+:root {
+  /* ---- Color tokens: warm field/soil palette, not generic SaaS blue ---- */
+  --soil-900: #2A2622;       /* near-black, primary text */
+  --soil-700: #3D2B1F;       /* deep loam brown, headings/nav */
+  --soil-500: #6B5642;       /* mid brown, secondary text */
+  --cream-100: #FAF6EE;      /* page background */
+  --cream-200: #F1EADA;      /* card background */
+  --cream-300: #E5DBC4;      /* borders/dividers */
+  --sage-500: #6B8F71;       /* growth green - N indicator, success */
+  --sage-700: #4F6E54;
+  --terracotta-500: #C66B3D; /* primary accent - actions, P indicator */
+  --terracotta-700: #A2502A;
+  --gold-500: #D4A856;       /* K indicator, highlights */
+  --gold-700: #B08534;
+  --danger-500: #B3492E;
+
+  /* ---- Type ---- */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* ---- Layout ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 1px 3px rgba(42, 38, 34, 0.10), 0 6px 20px rgba(42, 38, 34, 0.12);
+  --shadow-elevated: 0 12px 36px rgba(42, 38, 34, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--cream-100);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(107, 143, 113, 0.06), transparent 45%),
+    radial-gradient(circle at 100% 30%, rgba(198, 107, 61, 0.05), transparent 40%);
+  color: var(--soil-900);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 560;
+  color: var(--soil-700);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+input, select, textarea {
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--gold-500);
+  color: var(--soil-900);
+}
+
+/* Visible keyboard focus, kept consistent across all controls */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--terracotta-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
